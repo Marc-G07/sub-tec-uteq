@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi panel | Subdirección UTEQ</title>
+    <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+    <div class="panel-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">U</div>
+                <div class="brand-text">
+                    <h2>Sub_Tec UTEQ</h2>
+                    <p>Portal de servicios</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="sec-inicio">
+                    <span class="nav-icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="#" class="nav-item" data-section="sec-actividades">
+                    <span class="nav-icon">🎯</span>
+                    <span>Actividades disponibles</span>
+                </a>
+                <a href="#" class="nav-item" data-section="sec-documentos">
+                    <span class="nav-icon">📄</span>
+                    <span>Documentos PDF</span>
+                </a>
+                <a href="#" class="nav-item" data-section="sec-inscripciones">
+                    <span class="nav-icon">✅</span>
+                    <span>Mis inscripciones</span>
+                </a>
+                <a href="#" class="nav-item" data-section="sec-perfil">
+                    <span class="nav-icon">👤</span>
+                    <span>Mi perfil</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-logout">Cerrar sesión</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <span class="badge">PORTAL DEL USUARIO</span>
+                    <h1 id="sectionTitle">Inicio</h1>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" id="avatarLetter">U</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userNameHeader">Cargando...</span>
+                        <span class="user-role">Usuario registrado</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Seccion 1: Inicio -->
+                <section id="sec-inicio" class="panel-section active">
+                    <div class="welcome-card">
+                        <h2 id="welcomeName">¡Hola!</h2>
+                        <p>Explora los cursos, talleres, eventos, avisos y documentos descargables de la Subdirección.</p>
+                        <button class="btn-explorar" onclick="irASection('sec-actividades')">Explorar actividades →</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card" onclick="irASection('sec-actividades')" style="cursor: pointer;">
+                            <span class="stat-icon">🎯</span>
+                            <div>
+                                <p class="stat-label">Actividades disponibles</p>
+                                <h3 id="activitiesCount">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card" onclick="irASection('sec-documentos')" style="cursor: pointer;">
+                            <span class="stat-icon">📄</span>
+                            <div>
+                                <p class="stat-label">Documentos PDF</p>
+                                <h3 id="documentsCount">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card" onclick="irASection('sec-inscripciones')" style="cursor: pointer;">
+                            <span class="stat-icon">✅</span>
+                            <div>
+                                <p class="stat-label">Mis inscripciones</p>
+                                <h3 id="inscriptionsCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seccion 2: Actividades Disponibles -->
+                <section id="sec-actividades" class="panel-section" style="display: none;">
+                    <div class="section-header" style="margin-bottom: 20px;">
+                        <h2>Actividades disponibles</h2>
+                        <p class="stat-label">Cursos de capacitación, talleres, eventos y avisos oficiales.</p>
+                    </div>
+                    <div id="activitiesList" class="activities-grid"></div>
+                </section>
+
+                <!-- Seccion 3: Documentos PDF -->
+                <section id="sec-documentos" class="panel-section" style="display: none;">
+                    <div class="section-header" style="margin-bottom: 20px;">
+                        <h2>Biblioteca de Documentos PDF</h2>
+                        <p class="stat-label">Consulta y descarga reglamentos, formatos e información general.</p>
+                    </div>
+                    <div id="documentsList" class="documents-grid" style="display: flex; flex-direction: column; gap: 15px;"></div>
+                </section>
+
+                <!-- Seccion 4: Mis Inscripciones -->
+                <section id="sec-inscripciones" class="panel-section" style="display: none;">
+                    <div class="section-header" style="margin-bottom: 20px;">
+                        <h2>Mis inscripciones</h2>
+                        <p class="stat-label">Historial y estado de validación de tus solicitudes.</p>
+                    </div>
+                    <div id="myInscriptionsList" class="inscriptions-list" style="display: flex; flex-direction: column; gap: 15px;"></div>
+                </section>
+
+                <!-- Seccion 5: Mi Perfil -->
+<section id="sec-perfil" class="panel-section" style="display: none;">
+    <div style="background: #ffffff; border-radius: 14px; box-shadow: 0 4px 20px rgba(16,44,82,0.08); border: 1px solid #e2e8f0; overflow: hidden; max-width: 860px;">
+        <!-- Banner superior institucional -->
+        <div style="height: 100px; background: linear-gradient(135deg, #102c52 0%, #1e4b8f 100%);"></div>
+
+        <div style="padding: 0 28px 28px 28px;">
+            <!-- Cabecera con Foto de Perfil -->
+            <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: -48px; margin-bottom: 24px;">
+                <div style="display: flex; align-items: flex-end; gap: 18px;">
+                    <div style="position: relative; width: 104px; height: 104px;">
+                        <img id="profilePhotoImg" src="" alt="Foto de perfil" style="display: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.15); background: #fff;">
+                        <div id="profileAvatarLarge" style="width: 104px; height: 104px; border-radius: 50%; background: #17386d; color: #fff; font-size: 38px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">U</div>
+                        
+                        <label for="profileFotoInput" title="Cambiar foto" style="position: absolute; bottom: 2px; right: 2px; background: #059669; color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #fff; font-size: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+                            📷
+                        </label>
+                    </div>
+
+                    <div style="padding-bottom: 4px;">
+                        <h2 id="profileNameDisplay" style="color: #102c52; font-size: 22px; font-weight: 800; margin: 0;">Usuario</h2>
+                        <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                            <span id="profileTipoBadge" class="profile-badge" style="background: #dbeafe; color: #1e40af; font-weight: 700;">ESTUDIANTE</span>
+                            <span class="profile-badge" style="background: #d1fae5; color: #065f46;">● Cuenta Activa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario de datos personales y académicos -->
+            <form id="profileForm" enctype="multipart/form-data">
+                <input type="file" id="profileFotoInput" name="foto_perfil" accept="image/*" style="display: none;" onchange="previsualizarFotoPerfil(event)">
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px;">
+                    <div>
+                        <label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">Nombre(s)</label>
+                        <input type="text" id="profileNombre" required style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box;">
+                    </div>
+
+                    <div>
+                        <label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">Apellido(s)</label>
+                        <input type="text" id="profileApellido" required style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box;">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px;">
+                    <div>
+                        <label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">Correo Institucional / Personal</label>
+                        <input type="email" id="profileCorreo" disabled style="width:100%; padding:10px 12px; border:1px solid #e2e8f0; border-radius:8px; background:#f8fafc; color:#64748b; font-size:14px; box-sizing:border-box; cursor:not-allowed;">
+                    </div>
+
+                    <div>
+                        <label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">Perfil en la UTEQ</label>
+                        <select id="profileTipoUsuario" onchange="toggleCamposAcademicosPerfil()" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box;">
+                            <option value="estudiante">Estudiante UTEQ</option>
+                            <option value="empleado">Empleado / Docente UTEQ</option>
+                            <option value="externo">Público Externo / Empresa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Campos exclusivos para Estudiantes -->
+                <div id="boxDatosAcademicos" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
+                    <p style="font-size: 13px; font-weight: 800; color: #17386d; margin: 0 0 12px 0;">🎓 Información Académica (Para registro y constancias)</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                        <div>
+                            <label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">División Académica</label>
+                            <select id="profileDivision" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; box-sizing:border-box;">
+                                <option value="">Selecciona tu división...</option>
+                                <option value="División de Tecnologías de la Información">División de Tecnologías de la Información</option>
+                                <option value="División Industrial">División Industrial</option>
+                                <option value="División Económico-Administrativa">División Económico-Administrativa</option>
+                                <option value="División de Idiomas">División de Idiomas</option>
+                                <option value="División de Tecnología Ambiental">División de Tecnología Ambiental</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">Carrera / Programa Educativo</label>
+                            <input type="text" id="profileCarrera" placeholder="Ej. Ing. en Tecnologías de la Información" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; box-sizing:border-box;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                    <button type="submit" class="btn-primary" style="padding: 11px 24px; font-size: 14px; border-radius: 8px; font-weight: 700;">💾 Guardar cambios del perfil</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL SIMPLIFICADO DE INSCRIPCIÓN Y PAGO -->
+    <div id="modalInscripcion" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2 style="color: #17386d; margin-bottom: 15px; font-size: 20px; font-weight: 800;">Solicitud de Inscripción</h2>
+            
+            <form id="formInscripcionPago" enctype="multipart/form-data">
+                <input type="hidden" id="inscripcionIdPublicacion" name="id_publicacion">
+                
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; margin-bottom:4px; font-weight:600; font-size: 13px; color: #374151;">Nombre del Solicitante:</label>
+                    <input type="text" id="inscNombreUsuario" readonly style="width:100%; padding:10px; border:1px solid #e5e7eb; border-radius:6px; background-color: #f3f4f6; font-weight: 600; color: #1f2937; box-sizing: border-box;">
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; margin-bottom:4px; font-weight:600; font-size: 13px; color: #374151;">Curso / Actividad:</label>
+                    <input type="text" id="inscNombreCurso" readonly style="width:100%; padding:10px; border:1px solid #e5e7eb; border-radius:6px; background-color: #f3f4f6; font-weight: 600; color: #17386d; box-sizing: border-box;">
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; margin-bottom:4px; font-weight:600; font-size: 13px; color: #374151;">Monto ($ MXN):</label>
+                    <input type="number" step="0.01" id="inscMonto" name="monto" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing: border-box; font-weight: 700;" required>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <label style="display:block; margin-bottom:4px; font-weight:600; font-size: 13px; color: #374151;">Método de Pago:</label>
+                    <select id="inscMetodo" name="metodo_pago" onchange="evaluarMetodoPago()" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing: border-box; font-size: 14px;">
+                        <option value="Transferencia">Transferencia Bancaria (SPEI)</option>
+                        <option value="Depósito">Depósito en Ventanilla</option>
+                        <option value="Efectivo">Pago en Efectivo</option>
+                    </select>
+                </div>
+
+                <div id="boxComprobante" style="margin-bottom: 18px;">
+                    <label style="display:block; margin-bottom:4px; font-weight:600; font-size: 13px; color: #374151;">Comprobante de Pago (Imagen o PDF):</label>
+                    <input type="file" id="inscComprobante" name="comprobante" accept="image/*,.pdf" style="width:100%; padding: 4px 0;" required>
+                    <small id="textHelpEfectivo" style="display:none; color: #059669; font-weight: 600; font-size: 12px; margin-top: 5px;">Al pagar en efectivo, presenta tu pago en la Subdirección para que el admin lo apruebe.</small>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top: 15px;">
+                    <button type="button" onclick="cerrarModalInscripcion()" style="padding:10px 18px; background:#e2e8f0; color:#374151; border:none; border-radius:6px; cursor:pointer; font-weight:600;">Cancelar</button>
+                    <button type="submit" style="padding:10px 18px; background:#17386d; color:#ffffff; border:none; border-radius:6px; cursor:pointer; font-weight:600;">Enviar Solicitud</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- WIDGET FLOTANTE DE CHATBOT Y ESCALAMIENTO A ADMIN -->
+    <div id="chatbotWidget" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; font-family: inherit;">
+        <button id="btnToggleChat" onclick="toggleChatWidget()" style="background: #17386d; color: #fff; border: none; border-radius: 50px; padding: 14px 20px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 8px; font-size: 14px;">
+            <span>💬</span> Asistente UTEQ
+        </button>
+
+        <div id="chatBox" style="display: none; width: 340px; height: 450px; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0;">
+            <div style="background: #17386d; color: #fff; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong style="display: block; font-size: 14px;">Soporte Sub_Tec UTEQ</strong>
+                    <small id="chatEstadoBadge" style="font-size: 11px; color: #93c5fd;">● Asistente Automático</small>
+                </div>
+                <button onclick="toggleChatWidget()" style="background: none; border: none; color: #fff; font-size: 20px; line-height: 1; cursor: pointer;">&times;</button>
+            </div>
+
+            <div id="chatMensajesContainer" style="flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #f8fafc;">
+                <!-- Mensajes dinámicos -->
+            </div>
+
+            <form id="formChatUsuario" style="display: flex; border-top: 1px solid #e2e8f0; padding: 8px; background: #fff;">
+                <input type="text" id="inputChatUsuario" placeholder="Escribe tu duda..." autocomplete="off" style="flex: 1; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; font-size: 13px; outline: none;">
+                <button type="submit" style="margin-left: 6px; background: #17386d; color: #fff; border: none; border-radius: 6px; padding: 0 14px; font-weight: 600; cursor: pointer; font-size: 13px;">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="panel.js"></script>
+</body>
+</html>

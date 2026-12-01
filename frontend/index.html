@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102c52">
+    <title>Sub_Tec_UTEQ | Plataforma de servicios</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <link rel="icon" href="data:,">
+</head>
+<body>
+
+    <main class="page">
+        <section class="login-card">
+
+            <header class="brand">
+                <div class="brand-logo">ST</div>
+                <div>
+                    <h1>Sub_Tec_UTEQ</h1>
+                    <p>Subdirección de Gestión Tecnológica</p>
+                </div>
+            </header>
+
+            <!-- VISTA DE INICIO DE SESIÓN -->
+            <section id="loginView">
+                <div class="welcome">
+                    <span class="eyebrow">PLATAFORMA UNIVERSITARIA</span>
+                    <h2>Bienvenido</h2>
+                    <p>Accede para consultar nuestros servicios tecnológicos.</p>
+                </div>
+
+                <div class="tabs" role="tablist" aria-label="Tipo de acceso">
+                    <button type="button" class="tab active" id="userTab" role="tab" aria-selected="true">
+                        Usuario
+                    </button>
+                    <button type="button" class="tab" id="adminTab" role="tab" aria-selected="false">
+                        Administrador
+                    </button>
+                </div>
+
+                <form id="loginForm">
+                    <div class="field">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" placeholder="nombre@ejemplo.com" autocomplete="username" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Contraseña</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+                            <button type="button" class="toggle-password" id="togglePassword">Mostrar</button>
+                        </div>
+                    </div>
+
+                    <div class="field hidden" id="codeField" style="display: none;">
+                        <label for="adminCode">Código de administrador</label>
+                        <input type="password" id="adminCode" placeholder="Código de 6 dígitos" inputmode="numeric" maxlength="6" autocomplete="off">
+                        <small>Introduce el código de seguridad que te proporcionaron.</small>
+                    </div>
+
+                    <div id="loginMessage" class="form-message" role="status" aria-live="polite"></div>
+
+                    <button type="submit" class="submit-button" id="loginButton">
+                        Iniciar sesión
+                    </button>
+                </form>
+
+                <div class="register" id="registerLink">
+                    <span>¿No tienes una cuenta?</span>
+                    <button type="button" id="openRegister">
+                        Crear cuenta
+                    </button>
+                </div>
+            </section>
+
+            <!-- VISTA DE REGISTRO DE USUARIO -->
+            <section id="registerView" class="hidden" style="display: none;">
+                <div class="welcome">
+                    <span class="eyebrow">NUEVA CUENTA</span>
+                    <h2>Crea tu cuenta</h2>
+                    <p>Regístrate para acceder a los servicios de la Subdirección.</p>
+                </div>
+
+                <form id="registerForm">
+                    <div class="field">
+                        <label for="regTipoUsuario">Tipo de usuario</label>
+                        <select id="regTipoUsuario" onchange="cambiarTipoUsuario()" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: white; font-family: inherit;">
+                            <option value="externo">Usuario Externo</option>
+                            <option value="estudiante">Estudiante UTEQ</option>
+                            <option value="empleado">Empleado UTEQ</option>
+                        </select>
+                    </div>
+
+                    <div class="field" id="groupMatricula" style="display: none;">
+                        <label for="regMatricula">Matrícula UTEQ (*)</label>
+                        <input type="text" id="regMatricula" placeholder="Ej: 2020256698" autocomplete="off">
+                    </div>
+
+                    <div class="field" id="groupEmpleado" style="display: none;">
+                        <label for="regNumeroEmpleado">Número de empleado (*)</label>
+                        <input type="text" id="regNumeroEmpleado" placeholder="Ej: E1234" autocomplete="off">
+                    </div>
+
+                    <div class="field">
+                        <label for="regNombre">Nombre(s)</label>
+                        <input type="text" id="regNombre" placeholder="Escribe tu nombre(s)" autocomplete="given-name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="regApellido">Apellido(s)</label>
+                        <input type="text" id="regApellido" placeholder="Escribe tus apellidos" autocomplete="family-name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="registerEmail">Correo electrónico</label>
+                        <input type="email" id="registerEmail" placeholder="nombre@ejemplo.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="registerPassword">Crear contraseña</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="registerPassword" placeholder="Mínimo 8 caracteres" autocomplete="new-password" minlength="8" required>
+                            <button type="button" class="toggle-password" data-toggle="registerPassword">Mostrar</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirmPassword">Confirmar contraseña</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" placeholder="Repite tu contraseña" autocomplete="new-password" minlength="8" required>
+                            <button type="button" class="toggle-password" data-toggle="confirmPassword">Mostrar</button>
+                        </div>
+                    </div>
+
+                    <div id="registerMessage" class="form-message" role="status" aria-live="polite"></div>
+
+                    <button type="submit" class="submit-button">
+                        Crear mi cuenta
+                    </button>
+
+                    <button type="button" class="secondary-button" id="backToLogin">
+                        ← Volver al inicio de sesión
+                    </button>
+                </form>
+            </section>
+
+            <!-- VISTA DE VERIFICACIÓN DE CÓDIGO POR CORREO -->
+            <section id="verifyView" class="hidden" style="display: none;">
+                <div class="welcome">
+                    <span class="eyebrow">CONFIRMACIÓN</span>
+                    <h2>Verifica tu correo</h2>
+                    <p>Ingresa el código de 6 dígitos que se ha enviado a tu correo institucional.</p>
+                </div>
+
+                <form id="verifyForm">
+                    <div class="field">
+                        <label for="verifyCode">Código de verificación</label>
+                        <input type="text" id="verifyCode" placeholder="000000" maxlength="6" inputmode="numeric" required style="text-align: center; font-size: 1.3rem; letter-spacing: 4px;">
+                    </div>
+
+                    <div id="verifyMessage" class="form-message" role="status" aria-live="polite"></div>
+
+                    <button type="submit" class="submit-button" id="verifyButton">
+                        Confirmar y activar cuenta
+                    </button>
+
+                    <button type="button" class="secondary-button" id="cancelVerify">
+                        Cancelar
+                    </button>
+                </form>
+            </section>
+
+            <footer class="card-footer">
+                Cursos de capacitación · Servicios tecnológicos · UTEQ
+            </footer>
+
+        </section>
+
+        <p class="page-footer">
+            © <span id="year"></span> Sub_Tec_UTEQ
+        </p>
+    </main>
+
+
+    
+</body>
+</html>

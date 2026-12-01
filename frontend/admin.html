@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102c52">
+  <title>Administración | Sub_Tec UTEQ</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- BARRA LATERAL ADMIN -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">A</div>
+        <div>
+          <h2>Sub_Tec UTEQ</h2>
+          <p>Panel Administrativo</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-section="sec-actividades">
+          <span>🎯</span> Actividades y Avisos
+        </a>
+        <a href="#" class="nav-item" data-section="sec-documentos">
+          <span>📄</span> Documentos PDF
+        </a>
+        <a href="#" class="nav-item" data-section="sec-inscripciones">
+          <span>💳</span> Inscripciones y Pagos
+        </a>
+        <a href="#" class="nav-item" data-section="sec-usuarios">
+          <span>👥</span> Usuarios
+        </a>
+        <a href="#" class="nav-item" data-section="sec-chats">
+          <span>💬</span> Soporte / Chats
+        </a>
+      </nav>
+
+      <button id="logoutBtn" class="btn-logout">Cerrar sesión</button>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <p class="subtitle">CONTROL DE ADMINISTRACIÓN</p>
+          <h1 id="sectionTitle">Gestión de Actividades y Avisos</h1>
+        </div>
+        <div class="user-badge">
+          <div class="user-avatar" id="avatarLetter">A</div>
+          <div>
+            <p class="user-name" id="userNameHeader">Administrador</p>
+            <span class="user-role">Rol Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="notice" class="notice" style="display: none;"></div>
+
+      <!-- SECCIÓN 1: ACTIVIDADES Y AVISOS -->
+      <section id="sec-actividades" class="admin-section active">
+        <div class="section-header">
+          <h2>Actividades y Avisos Registrados</h2>
+          <button class="btn-primary" onclick="abrirModalActividad()">+ Nueva Actividad / Aviso</button>
+        </div>
+
+        <div id="actividadesTableContainer" class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Tipo</th>
+                <th>Modalidad</th>
+                <th>Costo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="actividadesTbody">
+              <!-- Carga dinámica -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: DOCUMENTOS PDF -->
+      <section id="sec-documentos" class="admin-section">
+        <div class="section-header">
+          <h2>Biblioteca de Documentos PDF</h2>
+          <button class="btn-primary" onclick="abrirModalDocumento()">+ Subir Documento PDF</button>
+        </div>
+
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Categoría</th>
+                <th>Dirigido a</th>
+                <th>Fecha Subida</th>
+                <th>Archivo</th>
+              </tr>
+            </thead>
+            <tbody id="documentosTbody">
+              <!-- Carga dinámica -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: INSCRIPCIONES Y PAGOS -->
+      <section id="sec-inscripciones" class="admin-section">
+        <h2>Revisión de Inscripciones y Comprobantes de Pago</h2>
+        <p class="section-desc">Valida los comprobantes adjuntos por los usuarios para autorizar su inscripción.</p>
+
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Inscripción</th>
+                <th>Usuario</th>
+                <th>Actividad</th>
+                <th>Monto</th>
+                <th>Comprobante</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="inscripcionesTbody">
+              <!-- Carga dinámica -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    <!-- SECCIÓN 4: USUARIOS Y CORTE ESTADÍSTICO -->
+<section id="sec-usuarios" class="admin-section">
+  <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+    <div>
+      <h2 style="margin:0; color:#102c52;">Usuarios del Sistema y Corte Estadístico</h2>
+      <p class="section-desc" style="margin:4px 0 0 0; color:#64748b;">Consulta registros por mes, año, división académica y descarga el reporte para corte anual.</p>
+    </div>
+    <button type="button" onclick="exportarUsuariosCSV()" style="background:#059669; color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer;">📥 Exportar Corte (CSV / Excel)</button>
+  </div>
+
+  <!-- Tarjetas de resumen -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:18px;">
+    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+      <small style="color:#64748b; font-weight:700; letter-spacing:0.4px;">TOTAL EN CORTE</small>
+      <h3 id="statUsuariosTotal" style="font-size:28px; color:#102c52; margin:6px 0 0 0;">0</h3>
+    </div>
+    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+      <small style="color:#64748b; font-weight:700; letter-spacing:0.4px;">ESTUDIANTES UTEQ</small>
+      <h3 id="statUsuariosEstudiantes" style="font-size:28px; color:#1d4ed8; margin:6px 0 0 0;">0</h3>
+    </div>
+    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+      <small style="color:#64748b; font-weight:700; letter-spacing:0.4px;">EMPLEADOS / EXTERNOS</small>
+      <h3 id="statUsuariosOtros" style="font-size:28px; color:#059669; margin:6px 0 0 0;">0</h3>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+    <div>
+      <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">Año de registro</label>
+      <select id="filtroAnioUsuario" onchange="filtrarTablaUsuarios()" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:130px;">
+        <option value="todos">Todos los años</option>
+        <option value="2026" selected>2026</option>
+        <option value="2025">2025</option>
+        <option value="2025">2024</option>
+        <option value="2025">2023</option>
+
+      </select>
+    </div>
+
+    <div>
+      <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">Mes de registro</label>
+      <select id="filtroMesUsuario" onchange="filtrarTablaUsuarios()" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:160px;">
+        <option value="todos" selected>Todos los meses</option>
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+        <option value="03">Marzo</option>
+        <option value="04">Abril</option>
+        <option value="05">Mayo</option>
+        <option value="06">Junio</option>
+        <option value="07">Julio</option>
+        <option value="08">Agosto</option>
+        <option value="09">Septiembre</option>
+        <option value="10">Octubre</option>
+        <option value="11">Noviembre</option>
+        <option value="12">Diciembre</option>
+      </select>
+    </div>
+
+    <div>
+      <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">División Académica</label>
+      <select id="filtroDivisionUsuario" onchange="filtrarTablaUsuarios()" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:230px;">
+        <option value="todas" selected>Todas las divisiones</option>
+        <option value="División de Tecnologías de la Información">Tecnologías de la Información</option>
+        <option value="División Industrial">Industrial</option>
+        <option value="División Económico-Administrativa">Económico-Administrativa</option>
+        <option value="División de Idiomas">Idiomas</option>
+        <option value="División de Tecnología Ambiental">Tecnología Ambiental</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Tabla de 6 columnas alineadas -->
+  <div class="table-container" style="background:#fff; border-radius:12px; border:1px solid #e2e8f0; overflow-x:auto;">
+    <table class="admin-table" style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th style="padding:14px 16px; text-align:left;">ID</th>
+          <th style="padding:14px 16px; text-align:left;">Usuario</th>
+          <th style="padding:14px 16px; text-align:left;">Perfil / Rol</th>
+          <th style="padding:14px 16px; text-align:left;">División y Carrera</th>
+          <th style="padding:14px 16px; text-align:left;">Fecha Registro</th>
+          <th style="padding:14px 16px; text-align:left;">Estado</th>
+        </tr>
+      </thead>
+      <tbody id="usuariosTbody"></tbody>
+    </table>
+  </div>
+</section>
+    </main>
+  </div>
+
+  <!-- MODAL: CREAR / EDITAR ACTIVIDAD -->
+  <div id="modalActividad" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="cerrarModalActividad()">&times;</span>
+      <h3 id="modalActividadTitulo">Nueva Actividad / Aviso</h3>
+      <form id="formActividad" class="admin-form">
+        <input type="hidden" id="actividadId">
+        
+        <div class="form-group">
+          <label for="actTitulo">Título</label>
+          <input type="text" id="actTitulo" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="actTipo">Tipo</label>
+            <select id="actTipo" required>
+              <option value="curso">Curso</option>
+              <option value="taller">Taller</option>
+              <option value="evento">Evento</option>
+              <option value="aviso">Aviso</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="actModalidad">Modalidad</label>
+            <select id="actModalidad">
+              <option value="presencial">Presencial</option>
+              <option value="virtual">Virtual</option>
+              <option value="hibrida">Híbrida</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="actDescripcion">Descripción</label>
+          <textarea id="actDescripcion" rows="3" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="actCosto">Costo ($)</label>
+            <input type="number" id="actCosto" min="0" step="0.01" value="0">
+          </div>
+
+          <div class="form-group">
+            <label for="actEstado">Estado</label>
+            <select id="actEstado">
+              <option value="borrador">Borrador</option>
+              <option value="publicado">Publicado</option>
+              <option value="archivado">Archivado</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- BUSCADOR DINÁMICO DE DESTINATARIOS EN ACTIVIDADES -->
+        <div class="form-group">
+          <label>Compartir con (Destinatarios):</label>
+          <select id="actDirigidoTipo" class="form-control" onchange="toggleBuscadorUsuarios('act')">
+            <option value="todos">Todos los usuarios (Público General)</option>
+            <option value="especifico">Usuarios específicos (Buscar por correo/nombre)</option>
+          </select>
+        </div>
+
+        <div id="actContenedorEspecifico" class="form-group" style="display: none; position: relative;">
+          <label for="actBuscarUsuario">Buscar usuario a notificar:</label>
+          <input type="text" id="actBuscarUsuario" placeholder="Escribe un nombre o correo..." oninput="buscarUsuariosDinamico(this.value, 'act')" autocomplete="off">
+          <div id="actResultadosBusqueda" class="dropdown-results" style="display:none;"></div>
+          
+          <label style="margin-top: 8px; font-weight: 600; display: block;">Usuarios seleccionados:</label>
+          <div id="actUsuariosSeleccionados" class="tags-container"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="actInscripcion">
+            <label for="actInscripcion">Requiere inscripción</label>
+          </div>
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="actPago">
+            <label for="actPago">Requiere pago</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="actFlyer">Flyer o Imagen (Opcional)</label>
+          <input type="file" id="actFlyer" accept="image/*">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">Guardar Actividad</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SUBIR DOCUMENTO PDF -->
+  <div id="modalDocumento" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="cerrarModalDocumento()">&times;</span>
+      <h3>Subir Documento PDF</h3>
+      <form id="formDocumento" class="admin-form">
+        <div class="form-group">
+          <label for="docTitulo">Título del Documento</label>
+          <input type="text" id="docTitulo" required>
+        </div>
+
+        <div class="form-group">
+          <label for="docCategoria">Categoría</label>
+          <input type="text" id="docCategoria" placeholder="Ej: Convocatorias, Manuales, Formatos">
+        </div>
+
+        <!-- BUSCADOR DINÁMICO DE DESTINATARIOS EN DOCUMENTOS -->
+        <div class="form-group">
+          <label>Compartir con (Destinatarios):</label>
+          <select id="docDirigidoTipo" class="form-control" onchange="toggleBuscadorUsuarios('doc')">
+            <option value="todos">Todos los usuarios (Público General)</option>
+            <option value="especifico">Usuarios específicos (Buscar por correo/nombre)</option>
+          </select>
+        </div>
+
+        <div id="docContenedorEspecifico" class="form-group" style="display: none; position: relative;">
+          <label for="docBuscarUsuario">Buscar usuario a notificar:</label>
+          <input type="text" id="docBuscarUsuario" placeholder="Escribe un nombre o correo..." oninput="buscarUsuariosDinamico(this.value, 'doc')" autocomplete="off">
+          <div id="docResultadosBusqueda" class="dropdown-results" style="display:none;"></div>
+          
+          <label style="margin-top: 8px; font-weight: 600; display: block;">Usuarios seleccionados:</label>
+          <div id="docUsuariosSeleccionados" class="tags-container"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="docDescripcion">Descripción</label>
+          <textarea id="docDescripcion" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="docFile">Archivo PDF</label>
+          <input type="file" id="docFile" accept="application/pdf" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">Subir Documento</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
