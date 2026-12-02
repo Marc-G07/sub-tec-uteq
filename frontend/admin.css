@@ -38,6 +38,7 @@ body {
   justify-content: space-between;
   position: fixed;
   height: 100vh;
+  z-index: 100;
 }
 
 .brand {
@@ -58,6 +59,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .brand h2 { font-size: 18px; }
@@ -104,6 +106,7 @@ body {
   flex: 1;
   padding: 32px;
   max-width: 1200px;
+  min-width: 0;
 }
 
 .topbar {
@@ -111,6 +114,7 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
+  gap: 12px;
 }
 
 .subtitle { font-size: 12px; color: var(--muted); font-weight: bold; }
@@ -132,6 +136,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .user-name { font-weight: bold; font-size: 14px; }
@@ -144,6 +149,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 16px;
 }
 
@@ -221,6 +228,7 @@ body {
   background-color: rgba(0, 0, 0, 0.5);
   justify-content: center;
   align-items: center;
+  padding: 16px;
 }
 
 .modal-content {
@@ -274,9 +282,8 @@ body {
   border-radius: 6px;
   font-size: 14px;
 }
-/* ==========================================================================
-   ESTILOS PARA EL BUSCADOR DINÁMICO DE USUARIOS Y ETIQUETAS
-   ========================================================================== */
+
+/* BUSCADOR DINÁMICO DE USUARIOS Y ETIQUETAS */
 .dropdown-results {
   background: #ffffff;
   border: 1px solid #cbd5e1;
@@ -337,4 +344,69 @@ body {
 
 .user-tag .remove-tag:hover {
   color: #b91c1c;
+}
+
+/* ========================================================================== */
+/* ADAPTACIÓN RESPONSIVA PARA MÓVILES Y TABLETS (< 768px)                     */
+/* ========================================================================== */
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 14px 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    margin-bottom: 0;
+    flex: 1;
+  }
+
+  .btn-logout {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .nav-menu {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-item {
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .content {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 16px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .topbar h1 {
+    font-size: 21px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
 }

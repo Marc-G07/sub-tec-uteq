@@ -61,6 +61,7 @@ body {
   justify-content: center;
   font-weight: 800;
   font-size: 22px;
+  flex-shrink: 0;
 }
 
 .brand-text h2 {
@@ -123,6 +124,7 @@ body {
   margin-left: 260px;
   flex: 1;
   padding: 35px 40px;
+  min-width: 0;
 }
 
 .top-header {
@@ -130,6 +132,7 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 25px;
+  gap: 12px;
 }
 
 .badge {
@@ -162,6 +165,7 @@ body {
   align-items: center;
   justify-content: center;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .user-name {
@@ -243,17 +247,14 @@ body {
   font-weight: 600;
 }
 
-/* ========================================================================== */
-/* ACTIVIDADES DISPONIBLES (TARJETAS AJUSTADAS CON FLYER/IMAGEN CONTROLADA)   */
-/* ========================================================================== */
+/* Actividades Disponibles */
 .activities-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 24px;
   margin-top: 20px;
 }
 
-/* Contenedor de tarjeta individual */
 .stat-card-activity {
   background: var(--card-bg);
   border: 1px solid var(--border);
@@ -265,7 +266,6 @@ body {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
 }
 
-/* Regla estricta para que la imagen del curso mantenga el tamaño proporcional */
 .stat-card img, 
 .activities-grid img {
   width: 100% !important;
@@ -324,5 +324,89 @@ body {
   border-radius: 12px;
   width: 100%;
   max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================================================== */
+/* ADAPTACIÓN RESPONSIVA PARA MÓVILES Y TABLETS (< 768px)                     */
+/* ========================================================================== */
+@media (max-width: 768px) {
+  .panel-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 14px 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sidebar-header {
+    padding-bottom: 0;
+    flex: 1;
+  }
+
+  .sidebar-footer {
+    order: 2;
+  }
+
+  .btn-logout {
+    width: auto;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .nav-menu {
+    order: 3;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    margin-top: 6px;
+    padding-bottom: 4px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-item {
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 16px 80px 16px;
+  }
+
+  .top-header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  #sectionTitle {
+    font-size: 22px;
+  }
+
+  .welcome-card {
+    padding: 20px;
+  }
+
+  .welcome-card h2 {
+    font-size: 20px;
+  }
+
+  #chatBox {
+    width: calc(100vw - 32px) !important;
+    height: 380px !important;
+  }
 }
