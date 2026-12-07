@@ -269,8 +269,10 @@ body {
 .stat-card img, 
 .activities-grid img {
   width: 100% !important;
-  max-height: 170px !important;
-  object-fit: cover !important;
+  height: auto !important;
+  max-height: 360px !important;
+  object-fit: contain !important;
+  background-color: #f8fafc;
   border-radius: 8px;
   margin-bottom: 14px;
   display: block;
