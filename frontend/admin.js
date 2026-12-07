@@ -18,6 +18,7 @@ if (!token || rolUsuario !== "admin") {
     window.location.href = "index.html";
 }
 
+let listaActividadesCache = [];
 let listaUsuariosSistema = [];
 let usuariosSeleccionadosAct = [];
 let usuariosSeleccionadosDoc = [];
@@ -190,7 +191,7 @@ function renderizarEtiquetasUsuarios(prefix) {
 }
 
 // ==========================================
-// 1. ACTIVIDADES
+// 1. ACTIVIDADES (CREAR, EDITAR Y ELIMINAR)
 // ==========================================
 async function cargarActividades() {
     const tbody = document.getElementById("actividadesTbody");
@@ -204,12 +205,14 @@ async function cargarActividades() {
         const data = await res.json();
         if (!res.ok) throw new Error(data.mensaje || "Error al obtener actividades");
 
-        if (!Array.isArray(data) || data.length === 0) {
+        listaActividadesCache = Array.isArray(data) ? data : [];
+
+        if (listaActividadesCache.length === 0) {
             tbody.innerHTML = `<tr><td colspan="7">No hay actividades registradas.</td></tr>`;
             return;
         }
 
-        tbody.innerHTML = data.map(item => `
+        tbody.innerHTML = listaActividadesCache.map(item => `
             <tr>
                 <td>${item.id_publicacion}</td>
                 <td>
@@ -222,7 +225,8 @@ async function cargarActividades() {
                 <td>${item.modalidad || 'N/A'}</td>
                 <td>$${parseFloat(item.costo || 0).toFixed(2)} MXN</td>
                 <td><span class="badge badge-${item.estado}">${item.estado}</span></td>
-                <td>
+                <td style="display:flex; gap:6px;">
+                    <button class="btn-sm btn-edit" style="background:#1d4ed8; color:#fff; border:none; padding:5px 10px; border-radius:6px; cursor:pointer;" onclick="editarActividad(${item.id_publicacion})">Editar</button>
                     <button class="btn-sm btn-delete" onclick="eliminarActividad(${item.id_publicacion})">Eliminar</button>
                 </td>
             </tr>
@@ -232,8 +236,41 @@ async function cargarActividades() {
     }
 }
 
+window.editarActividad = (id) => {
+    const item = listaActividadesCache.find(a => a.id_publicacion === id);
+    if (!item) return;
+
+    document.getElementById("formActividad").reset();
+    document.getElementById("actividadId").value = item.id_publicacion;
+    document.getElementById("modalActividadTitulo").textContent = "Editar Actividad / Flyer";
+
+    document.getElementById("actTitulo").value = item.titulo || "";
+    document.getElementById("actTipo").value = item.tipo || "curso";
+    document.getElementById("actModalidad").value = item.modalidad || "presencial";
+    document.getElementById("actDescripcion").value = item.descripcion || "";
+    document.getElementById("actCosto").value = item.costo || 0;
+    document.getElementById("actEstado").value = item.estado || "publicado";
+    document.getElementById("actInscripcion").checked = Boolean(item.requiere_inscripcion);
+    document.getElementById("actPago").checked = Boolean(item.requiere_pago);
+
+    const dirigidoTipo = item.dirigido_a === 'especifico' ? 'especifico' : 'todos';
+    document.getElementById("actDirigidoTipo").value = dirigidoTipo;
+    toggleBuscadorUsuarios('act');
+
+    if (dirigidoTipo === 'especifico' && item.usuarios_especificos && item.usuarios_especificos !== 'todos') {
+        usuariosSeleccionadosAct = item.usuarios_especificos.split(",").map(c => ({ correo: c.trim(), nombre: c.trim() }));
+    } else {
+        usuariosSeleccionadosAct = [];
+    }
+    renderizarEtiquetasUsuarios('act');
+
+    document.getElementById("modalActividad").style.display = "flex";
+};
+
 async function guardarActividad(e) {
     e.preventDefault();
+    const idEditando = document.getElementById("actividadId").value;
+
     const formData = new FormData();
     formData.append("titulo", document.getElementById("actTitulo").value);
     formData.append("tipo", document.getElementById("actTipo").value);
@@ -256,16 +293,19 @@ async function guardarActividad(e) {
         formData.append("archivo", fileInput.files[0]);
     }
 
+    const url = idEditando ? `${API_URL}/publicaciones/${idEditando}` : `${API_URL}/publicaciones`;
+    const method = idEditando ? "PUT" : "POST";
+
     try {
-        const res = await fetch(`${API_URL}/publicaciones`, {
-            method: "POST",
+        const res = await fetch(url, {
+            method,
             headers: { "Authorization": `Bearer ${token}` },
             body: formData
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.mensaje || "No se pudo guardar");
 
-        alert("¡Actividad registrada correctamente!");
+        alert(idEditando ? "¡Actividad y flyer actualizados correctamente!" : "¡Actividad registrada correctamente!");
         cerrarModalActividad();
         cargarActividades();
     } catch (err) {
@@ -426,7 +466,7 @@ window.cambiarEstadoInscripcion = async (id, nuevoEstado) => {
 async function cargarUsuarios() {
     const tbody = document.getElementById("usuariosTbody");
     if (!tbody) return;
-    tbody.innerHTML = `<tr><td colspan="5">Cargando usuarios...</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6">Cargando usuarios...</td></tr>`;
 
     try {
         const res = await fetch(`${API_URL}/usuarios`, {
@@ -436,14 +476,15 @@ async function cargarUsuarios() {
         tbody.innerHTML = data.map(u => `
             <tr>
                 <td>${u.id_usuario}</td>
-                <td><strong>${u.nombre} ${u.apellido}</strong></td>
-                <td>${u.correo}</td>
+                <td><strong>${u.nombre} ${u.apellido}</strong><br><small>${u.correo}</small></td>
                 <td><span class="badge">${(u.rol || 'USUARIO').toUpperCase()}</span></td>
+                <td>${u.division || 'N/A'} - ${u.carrera || ''}</td>
+                <td>${u.fecha_registro ? new Date(u.fecha_registro).toLocaleDateString() : ''}</td>
                 <td>${u.activo ? 'Activo' : 'Inactivo'}</td>
             </tr>
         `).join("");
     } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color:red;">Error al cargar usuarios.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="color:red;">Error al cargar usuarios.</td></tr>`;
     }
 }
 
@@ -586,6 +627,8 @@ window.cerrarTicketChat = async (idSesion) => {
 // ==========================================
 window.abrirModalActividad = () => {
     usuariosSeleccionadosAct = [];
+    document.getElementById("actividadId").value = "";
+    document.getElementById("modalActividadTitulo").textContent = "Nueva Actividad / Aviso";
     document.getElementById("formActividad").reset();
     document.getElementById("actContenedorEspecifico").style.display = "none";
     renderizarEtiquetasUsuarios('act');
