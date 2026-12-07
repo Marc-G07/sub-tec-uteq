@@ -407,6 +407,79 @@ app.post('/api/publicaciones', verificarToken, verificarAdmin, upload.single('ar
   }
 });
 
+app.put('/api/publicaciones/:id', verificarToken, verificarAdmin, upload.single('archivo'), async (req, res) => {
+  try {
+    const { id } = req.params;
+    const {
+      titulo, descripcion, tipo, categoria, modalidad,
+      ubicacion, fecha_inicio, fecha_fin, costo,
+      requiere_inscripcion, requiere_pago, estado, dirigido_a, usuarios_especificos
+    } = req.body;
+
+    const actualizada = await pool.query(
+      `UPDATE publicaciones SET
+        titulo = COALESCE($1, titulo),
+        descripcion = COALESCE($2, descripcion),
+        tipo = COALESCE($3, tipo),
+        categoria = COALESCE($4, categoria),
+        modalidad = COALESCE($5, modalidad),
+        ubicacion = COALESCE($6, ubicacion),
+        fecha_inicio = COALESCE($7, fecha_inicio),
+        fecha_fin = COALESCE($8, fecha_fin),
+        costo = COALESCE($9, costo),
+        requiere_inscripcion = $10,
+        requiere_pago = $11,
+        estado = COALESCE($12, estado),
+        dirigido_a = COALESCE($13, dirigido_a),
+        usuarios_especificos = COALESCE($14, usuarios_especificos),
+        fecha_actualizacion = NOW()
+       WHERE id_publicacion = $15
+       RETURNING *`,
+      [
+        titulo, descripcion, tipo, categoria || null, modalidad || null,
+        ubicacion || null, fecha_inicio || null, fecha_fin || null, costo || 0,
+        requiere_inscripcion === 'true' || requiere_inscripcion === true,
+        requiere_pago === 'true' || requiere_pago === true,
+        estado || 'publicado',
+        dirigido_a || 'todos',
+        usuarios_especificos || 'todos',
+        id
+      ]
+    );
+
+    if (actualizada.rows.length === 0) {
+      return res.status(404).json({ mensaje: 'Publicación no encontrada' });
+    }
+
+    if (req.file) {
+      const tipoArchivo = req.file.mimetype.includes('pdf') ? 'pdf' : 'flyer';
+      await pool.query('DELETE FROM archivos_publicacion WHERE id_publicacion = $1', [id]);
+      await pool.query(
+        `INSERT INTO archivos_publicacion (
+          id_publicacion, nombre_archivo, nombre_original, ruta_archivo, tipo_archivo, mime_type, tamano_bytes
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        [
+          id,
+          req.file.filename,
+          req.file.originalname,
+          `/uploads/${req.file.filename}`,
+          tipoArchivo,
+          req.file.mimetype,
+          req.file.size
+        ]
+      );
+    }
+
+    res.status(200).json({
+      mensaje: 'Publicación actualizada exitosamente',
+      publicacion: actualizada.rows[0]
+    });
+  } catch (error) {
+    console.error('Error al actualizar publicación:', error);
+    res.status(500).json({ mensaje: 'Error al actualizar la publicación' });
+  }
+});
+
 app.delete('/api/publicaciones/:id', verificarToken, verificarAdmin, async (req, res) => {
   try {
     const { id } = req.params;
