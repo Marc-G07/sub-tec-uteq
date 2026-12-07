@@ -28,6 +28,33 @@ app.use('/uploads', express.static(uploadsPath));
 const frontendPath = path.join(__dirname, '../../frontend');
 app.use(express.static(frontendPath));
 
+// Garantizar tablas de chat al iniciar
+async function inicializarTablasChat() {
+  try {
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS public.chat_sesiones (
+        id_sesion SERIAL PRIMARY KEY,
+        id_usuario INTEGER NOT NULL REFERENCES public.usuarios(id_usuario) ON DELETE CASCADE,
+        estado VARCHAR(30) DEFAULT 'bot',
+        intentos_fallidos INTEGER DEFAULT 0,
+        fecha_actualizacion TIMESTAMP DEFAULT NOW()
+      );
+    `);
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS public.chat_mensajes (
+        id_mensaje SERIAL PRIMARY KEY,
+        id_sesion INTEGER NOT NULL REFERENCES public.chat_sesiones(id_sesion) ON DELETE CASCADE,
+        remitente VARCHAR(20) NOT NULL,
+        mensaje TEXT NOT NULL,
+        fecha_envio TIMESTAMP DEFAULT NOW()
+      );
+    `);
+  } catch (err) {
+    console.error('Error al verificar tablas de chat:', err);
+  }
+}
+inicializarTablasChat();
+
 // Almacenamiento temporal en memoria para códigos de verificación
 const codigosPendientes = {};
 
@@ -768,6 +795,19 @@ app.post('/api/chat/enviar', verificarToken, async (req, res) => {
       [sesion.id_sesion, mensaje.trim()]
     );
 
+    const textoLimpio = mensaje.trim().toLowerCase();
+    if (textoLimpio === 'reiniciar' || textoLimpio === 'bot') {
+      await pool.query(
+        `UPDATE chat_sesiones SET estado = 'bot', intentos_fallidos = 0, fecha_actualizacion = NOW() WHERE id_sesion = $1`,
+        [sesion.id_sesion]
+      );
+      await pool.query(
+        `INSERT INTO chat_mensajes (id_sesion, remitente, mensaje) VALUES ($1, 'bot', $2)`,
+        [sesion.id_sesion, '🔄 Asistente automático reactivado. Pregúntame sobre pagos, inscripciones, documentos PDF u horarios.']
+      );
+      return res.status(200).json({ estado: 'bot' });
+    }
+
     if (sesion.estado === 'pendiente_admin' || sesion.estado === 'en_atencion_admin') {
       await pool.query(`UPDATE chat_sesiones SET fecha_actualizacion = NOW() WHERE id_sesion = $1`, [sesion.id_sesion]);
       return res.status(200).json({ estado: sesion.estado });
@@ -793,7 +833,7 @@ app.post('/api/chat/enviar', verificarToken, async (req, res) => {
       );
       await pool.query(
         `INSERT INTO chat_mensajes (id_sesion, remitente, mensaje) VALUES ($1, 'bot', $2)`,
-        [sesion.id_sesion, '⚠️ He alcanzado mi límite de respuestas automáticas para esta consulta. He transferido tu conversación a un Administrador de la Subdirección. Te responderá por este mismo medio en breve.']
+        [sesion.id_sesion, '⚠️ He alcanzado mi límite de respuestas automáticas para esta consulta. He transferido tu conversación a un Administrador de la Subdirección. Te responderá por este mismo medio en breve (escribe "reiniciar" si deseas volver al bot).']
       );
       return res.status(200).json({ estado: 'pendiente_admin' });
     } else {

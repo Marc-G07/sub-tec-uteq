@@ -137,95 +137,125 @@
         </div>
       </section>
 
-    <!-- SECCIÓN 4: USUARIOS Y CORTE ESTADÍSTICO -->
-<section id="sec-usuarios" class="admin-section">
-  <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
-    <div>
-      <h2 style="margin:0; color:#102c52;">Usuarios del Sistema y Corte Estadístico</h2>
-      <p class="section-desc" style="margin:4px 0 0 0; color:#64748b;">Consulta registros por mes, año, división académica y descarga el reporte para corte anual.</p>
-    </div>
-    <button type="button" onclick="exportarUsuariosCSV()" style="background:#059669; color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer;">📥 Exportar Corte (CSV / Excel)</button>
-  </div>
+      <!-- SECCIÓN 4: USUARIOS Y CORTE ESTADÍSTICO -->
+      <section id="sec-usuarios" class="admin-section">
+        <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div>
+            <h2 style="margin:0; color:#102c52;">Usuarios del Sistema y Corte Estadístico</h2>
+            <p class="section-desc" style="margin:4px 0 0 0; color:#64748b;">Consulta registros por mes, año, división académica y descarga el reporte para corte anual.</p>
+          </div>
+          <button type="button" onclick="exportarUsuariosCSV()" style="background:#059669; color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer;">📥 Exportar Corte (CSV / Excel)</button>
+        </div>
 
-  <!-- Tarjetas de resumen -->
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:18px;">
-    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
-      <small style="color:#64748b; font-weight:700; letter-spacing:0.4px;">TOTAL EN CORTE</small>
-      <h3 id="statUsuariosTotal" style="font-size:28px; color:#102c52; margin:6px 0 0 0;">0</h3>
-    </div>
-    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
-      <small style="color:#64748b; font-weight:700; letter-spacing:0.4px;">ESTUDIANTES UTEQ</small>
-      <h3 id="statUsuariosEstudiantes" style="font-size:28px; color:#1d4ed8; margin:6px 0 0 0;">0</h3>
-    </div>
-    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
-      <small style="color:#64748b; font-weight:700; letter-spacing:0.4px;">EMPLEADOS / EXTERNOS</small>
-      <h3 id="statUsuariosOtros" style="font-size:28px; color:#059669; margin:6px 0 0 0;">0</h3>
-    </div>
-  </div>
+        <!-- Tarjetas de resumen -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:18px;">
+          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+            <small style="color:#64748b; font-weight:700; letter-spacing:0.4px;">TOTAL EN CORTE</small>
+            <h3 id="statUsuariosTotal" style="font-size:28px; color:#102c52; margin:6px 0 0 0;">0</h3>
+          </div>
+          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+            <small style="color:#64748b; font-weight:700; letter-spacing:0.4px;">ESTUDIANTES UTEQ</small>
+            <h3 id="statUsuariosEstudiantes" style="font-size:28px; color:#1d4ed8; margin:6px 0 0 0;">0</h3>
+          </div>
+          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+            <small style="color:#64748b; font-weight:700; letter-spacing:0.4px;">EMPLEADOS / EXTERNOS</small>
+            <h3 id="statUsuariosOtros" style="font-size:28px; color:#059669; margin:6px 0 0 0;">0</h3>
+          </div>
+        </div>
 
-  <!-- Filtros -->
-  <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
-    <div>
-      <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">Año de registro</label>
-      <select id="filtroAnioUsuario" onchange="filtrarTablaUsuarios()" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:130px;">
-        <option value="todos">Todos los años</option>
-        <option value="2026" selected>2026</option>
-        <option value="2025">2025</option>
-        <option value="2025">2024</option>
-        <option value="2025">2023</option>
+        <!-- Filtros -->
+        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+          <div>
+            <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">Año de registro</label>
+            <select id="filtroAnioUsuario" onchange="filtrarTablaUsuarios()" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:130px;">
+              <option value="todos">Todos los años</option>
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+            </select>
+          </div>
 
-      </select>
-    </div>
+          <div>
+            <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">Mes de registro</label>
+            <select id="filtroMesUsuario" onchange="filtrarTablaUsuarios()" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:160px;">
+              <option value="todos" selected>Todos los meses</option>
+              <option value="01">Enero</option>
+              <option value="02">Febrero</option>
+              <option value="03">Marzo</option>
+              <option value="04">Abril</option>
+              <option value="05">Mayo</option>
+              <option value="06">Junio</option>
+              <option value="07">Julio</option>
+              <option value="08">Agosto</option>
+              <option value="09">Septiembre</option>
+              <option value="10">Octubre</option>
+              <option value="11">Noviembre</option>
+              <option value="12">Diciembre</option>
+            </select>
+          </div>
 
-    <div>
-      <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">Mes de registro</label>
-      <select id="filtroMesUsuario" onchange="filtrarTablaUsuarios()" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:160px;">
-        <option value="todos" selected>Todos los meses</option>
-        <option value="01">Enero</option>
-        <option value="02">Febrero</option>
-        <option value="03">Marzo</option>
-        <option value="04">Abril</option>
-        <option value="05">Mayo</option>
-        <option value="06">Junio</option>
-        <option value="07">Julio</option>
-        <option value="08">Agosto</option>
-        <option value="09">Septiembre</option>
-        <option value="10">Octubre</option>
-        <option value="11">Noviembre</option>
-        <option value="12">Diciembre</option>
-      </select>
-    </div>
+          <div>
+            <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">División Académica</label>
+            <select id="filtroDivisionUsuario" onchange="filtrarTablaUsuarios()" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:230px;">
+              <option value="todas" selected>Todas las divisiones</option>
+              <option value="División de Tecnologías de la Información">Tecnologías de la Información</option>
+              <option value="División Industrial">Industrial</option>
+              <option value="División Económico-Administrativa">Económico-Administrativa</option>
+              <option value="División de Idiomas">Idiomas</option>
+              <option value="División de Tecnología Ambiental">Tecnología Ambiental</option>
+            </select>
+          </div>
+        </div>
 
-    <div>
-      <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">División Académica</label>
-      <select id="filtroDivisionUsuario" onchange="filtrarTablaUsuarios()" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:230px;">
-        <option value="todas" selected>Todas las divisiones</option>
-        <option value="División de Tecnologías de la Información">Tecnologías de la Información</option>
-        <option value="División Industrial">Industrial</option>
-        <option value="División Económico-Administrativa">Económico-Administrativa</option>
-        <option value="División de Idiomas">Idiomas</option>
-        <option value="División de Tecnología Ambiental">Tecnología Ambiental</option>
-      </select>
-    </div>
-  </div>
+        <!-- Tabla de 6 columnas alineadas -->
+        <div class="table-container" style="background:#fff; border-radius:12px; border:1px solid #e2e8f0; overflow-x:auto;">
+          <table class="admin-table" style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th style="padding:14px 16px; text-align:left;">ID</th>
+                <th style="padding:14px 16px; text-align:left;">Usuario</th>
+                <th style="padding:14px 16px; text-align:left;">Perfil / Rol</th>
+                <th style="padding:14px 16px; text-align:left;">División y Carrera</th>
+                <th style="padding:14px 16px; text-align:left;">Fecha Registro</th>
+                <th style="padding:14px 16px; text-align:left;">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="usuariosTbody"></tbody>
+          </table>
+        </div>
+      </section>
 
-  <!-- Tabla de 6 columnas alineadas -->
-  <div class="table-container" style="background:#fff; border-radius:12px; border:1px solid #e2e8f0; overflow-x:auto;">
-    <table class="admin-table" style="width:100%; border-collapse:collapse;">
-      <thead>
-        <tr>
-          <th style="padding:14px 16px; text-align:left;">ID</th>
-          <th style="padding:14px 16px; text-align:left;">Usuario</th>
-          <th style="padding:14px 16px; text-align:left;">Perfil / Rol</th>
-          <th style="padding:14px 16px; text-align:left;">División y Carrera</th>
-          <th style="padding:14px 16px; text-align:left;">Fecha Registro</th>
-          <th style="padding:14px 16px; text-align:left;">Estado</th>
-        </tr>
-      </thead>
-      <tbody id="usuariosTbody"></tbody>
-    </table>
-  </div>
-</section>
+      <!-- SECCIÓN 5: SOPORTE / CHATS ESCALADOS -->
+      <section id="sec-chats" class="admin-section">
+        <div class="section-header">
+          <h2>Atención de Soporte y Chats Escalados</h2>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 300px 1fr; gap:16px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; min-height:440px;">
+          <div style="border-right:1px solid #e2e8f0; overflow-y:auto;">
+            <div style="padding:12px 16px; background:#f8fafc; border-bottom:1px solid #e2e8f0; font-weight:700; color:#102c52;">
+              Conversaciones Activas
+            </div>
+            <div id="listaChatsAdmin">
+              <p style="padding:16px; color:#64748b;">Cargando chats...</p>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div id="chatAdminHeader" style="padding:12px 16px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#102c52;">
+              <span>Selecciona una conversación</span>
+            </div>
+
+            <div id="chatAdminMensajes" style="flex:1; padding:16px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; max-height:320px; background:#f9fafb;"></div>
+
+            <form id="formRespuestaAdmin" style="display:none; padding:12px; border-top:1px solid #e2e8f0; gap:8px;">
+              <input type="text" id="inputRespuestaAdmin" placeholder="Escribe tu respuesta como administrador..." style="flex:1; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px;" required>
+              <button type="submit" class="btn-primary">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
